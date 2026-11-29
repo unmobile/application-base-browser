@@ -44,7 +44,7 @@
         "dir",
         "nsis"
       ],
-      "executableName": "Application-Base-Browser"
+      "executableName": "Application Base Browser"
     },
     "mac": {
       "icon": "icons/icon.icns",
@@ -53,7 +53,7 @@
         "dmg",
         "zip"
       ],
-      "executableName": "Application-Base-Browser"
+      "executableName": "Application Base Browser"
     },
     "linux": {
       "icon": "icons/icon.png",
