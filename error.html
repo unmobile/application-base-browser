@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>无法连接到目标站点</title>
+<style>
+    html, body {
+        margin: 0; padding: 0; height: 100%;
+        background: #111; color: #eee;
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    .box {
+        max-width: 720px; margin: 0 auto; padding: 80px 28px;
+        box-sizing: border-box;
+    }
+    .title { font-size: 30px; font-weight: 700; margin: 0 0 10px; color: #ff6b6b; }
+    .subtitle { font-size: 16px; color: #bbb; margin: 0 0 36px; }
+    .info {
+        background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 10px;
+        padding: 18px 22px; font-size: 15px; line-height: 2; word-break: break-all;
+    }
+    .info .k { color: #8a8a8a; display: inline-block; width: 96px; }
+    .info .v { color: #eee; }
+    .hint {
+        margin-top: 40px; padding: 16px 20px; font-size: 16px; line-height: 1.7;
+        background: rgba(255,107,107,0.12); border-left: 4px solid #ff6b6b;
+        border-radius: 6px; color: #ffd9d9;
+    }
+</style>
+</head>
+<body>
+    <div class="box">
+        <h1 class="title">无法连接到目标站点</h1>
+        <p class="subtitle">程序已重试若干次仍无法打开页面，请检查网络或站点服务是否正常。</p>
+
+        <div class="info">
+            <div><span class="k">目标地址</span><span class="v" id="url">-</span></div>
+            <div><span class="k">错误代码</span><span class="v" id="code">-</span></div>
+            <div><span class="k">错误描述</span><span class="v" id="desc">-</span></div>
+        </div>
+
+        <div class="hint" id="hint">
+            按 ESC 或 Alt+F4 退出程序，重新连接请重启本程序。
+        </div>
+    </div>
+
+    <script>
+        // 从地址栏 query 里取出主进程传过来的失败信息并显示。
+        // 主进程用 loadFile(..., { query: {...} }) 传，到这里就是 ?url=..&code=..&desc=..&hint=..
+        const qs = new URLSearchParams(location.search);
+        const get = (k, d) => { const v = qs.get(k); return (v === null || v === '') ? d : v; };
+        document.getElementById('url').textContent  = get('url', '（未提供）');
+        document.getElementById('code').textContent = get('code', '（无）');
+        document.getElementById('desc').textContent = get('desc', '（无描述，可能是网络不可达或被拒绝连接）');
+        document.getElementById('hint').textContent = get('hint', '按 ESC 或 Alt+F4 退出程序，重新连接请重启本程序。');
+    </script>
+</body>
+</html>

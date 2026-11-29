@@ -1,0 +1,65 @@
+{
+  "_说明": "本文件是程序配置。改完保存后【重启程序】才生效。删掉本文件程序也能跑（自动用内置默认值）。以 _ 开头的行都是给你看的说明，程序会忽略。",
+  "url": "http://127.0.0.1:2080",
+  "window": {
+    "_windowTitle_说明": "显示在窗口标题栏上的名称",
+    "windowTitle": "Application Base Browser",
+    "_window_说明": "窗口相关。mode 决定外观，只有 windowed(带框可拖) 和 fullscreen(全屏) 两种。",
+    "mode": "windowed",
+    "_maximized说明": "true=最大化窗口（不是全屏），只在 windowed 模式生效；fullscreen 模式忽略。还原时按 width/height 大小。",
+    "maximized": false,
+    "_x说明": "窗口左上角位置，单位像素。只在 windowed 模式生效；fullscreen 模式忽略。",
+    "x": 0,
+    "y": 0,
+    "_width说明": "窗口大小，单位像素。只在 windowed 模式生效；fullscreen 模式忽略。",
+    "width": 1280,
+    "height": 800,
+    "_backgroundColor说明": "背景色，站点没加载出来时先显示这个颜色，防白闪。",
+    "backgroundColor": "#000000",
+    "_display说明": "全屏时铺到第几块屏，从1开始。先跑 Application-Browser.exe --list-displays 看序号再填。越界会自动回退第1块屏。",
+    "display": 2
+  },
+  "_esc_说明": "用 ESC 键退出程序的设置。",
+  "esc": {
+    "enabled": true,
+    "hintText": "再按一次 ESC 退出程序",
+    "_armTimeout说明": "第一次按ESC后，隔多少毫秒没按第二次就取消这次退出(防手滑)。",
+    "armTimeout": 3000
+  },
+  "_error_说明": "重试次数用完后显示的错误页文字。",
+  "error": {
+    "exitHint": "按 ESC 或 Alt+F4 退出程序（macOS 按 Command+Q），重新连接请重启本程序"
+  },
+  "_features_说明": "功能开关。",
+  "features": {
+    "_autoplay_说明": "true=允许音视频自动播放(不用先点一下)，尽量提升自动播放静音概率。",
+    "autoplay": true,
+    "_autorefreshTimes_说明": "启动自动刷新的次数：0=不刷新，1=刷1次，3=刷3次……每完成一次加载再刷下一次，刷够就停。填负数或乱码按0处理",
+    "autorefreshTimes": 1,
+    "_autorefreshDelay_说明": "第一次页面加载完成后，隔多少毫秒再自动刷新；exe 冷启动仍偶发静音就调大到 300~500",
+    "autorefreshDelay": 0,
+    "_autorefreshTimeout_说明": "刷新超时(毫秒)：每次刷新最多等这么久，到点还没加载完就当本轮完成、直接刷下一次，防止站点太慢时刷不完。0=不启用(一直等加载完)。只影响被隐藏的刷新页，最终正常页照常完整加载不受影响",
+    "autorefreshTimeout": 0,
+    "_disableMediaRouter_说明": "true=关闭投屏功能。",
+    "disableMediaRouter": true,
+    "_contextMenu_说明": "false=屏蔽右键菜单，像App一样。",
+    "contextMenu": false,
+    "_bootGate_说明": "就绪门：卡住应用起播，等窗口就绪(显示+聚焦)后再放行（官方桌面版同款机制）",
+    "bootGate": true,
+    "_bootGateFocusDelay_说明": "页面加载完成后，隔多少毫秒再放行起播；exe 冷启动仍偶发静音就调大到 600~800",
+    "bootGateFocusDelay": 0
+  },
+  "_hotkey_说明": "常用快捷键开关",
+  "hotkey": {
+    "_fullscreen_说明": "全屏/非全屏来回切换（浏览器那种 F11）",
+    "fullscreen": {
+      "enabled": true,
+      "key": "F11"
+    },
+    "_refresh_说明": "刷新键（普通浏览器那种重新载入）",
+    "refresh": {
+      "enabled": true,
+      "key": "F5"
+    }
+  }
+}

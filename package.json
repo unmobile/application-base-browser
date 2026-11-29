@@ -1,0 +1,70 @@
+{
+  "name": "application-base-browser",
+  "version": "1.0.0",
+  "description": "Application Base Browser",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "electron-builder --publish never",
+    "build:win": "electron-builder --win --publish never",
+    "build:mac": "electron-builder --mac --publish never",
+    "build:linux": "electron-builder --linux --publish never"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.local.applicationbasebrowser",
+    "productName": "Application Base Browser",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "error.html",
+      "!config.json",
+      "!data/**",
+      "!dist/**",
+      "!**/*.map"
+    ],
+    "extraFiles": [
+      "config.json"
+    ],
+    "win": {
+      "icon": "icons/icon.ico",
+      "target": [
+        "dir",
+        "nsis"
+      ],
+      "executableName": "Application-Base-Browser"
+    },
+    "mac": {
+      "icon": "icons/icon.icns",
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "executableName": "Application-Base-Browser"
+    },
+    "linux": {
+      "icon": "icons/icon.png",
+      "category": "Utility",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "executableName": "Application-Base-Browser",
+      "maintainer": "UnMobile <UnMobile@163.com>",
+      "synopsis": "Application Base Browser"
+    }
+  }
+}
