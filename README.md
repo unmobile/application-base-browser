@@ -123,7 +123,7 @@ npx electron . --help
 
 #### Command-line diagnostic parameters
 
-| 参数 | 作用 |
+| Parameter | function |
 |---|---|
 | `--help` | List all command-line parameters and usage instructions |
 | `--version` | Print program version, actual read config path, and merged valid configuration (most useful for troubleshooting "configuration not effective") |
@@ -158,9 +158,9 @@ Application-Base-Browser.exe --list-displays
 
 #### Main configuration items (config.json)
 
-| 参数 | 含义 |
+| Parameter | Meaning |
 |---|---|
-| `url` | 要打开的站点地址 |
+| `url` | Site address to be opened |
 | `window.mode` | `windowed`（Framed, default）/ `fullscreen` |
 | `window.maximized` | `The window position and size that only 'windowed' takes effect (when 'maximized: true' is activated, it is temporarily covered by maximization, and when restored downwards, it returns to this size) |
 | `window.x` / `window.y` / `window.width` / `window.height` | The window position and size that only 'windowed' takes effect (when 'maximized: true' is activated, it is temporarily covered by maximization, and when restored downwards, it returns to this size) |
