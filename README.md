@@ -20,7 +20,7 @@ This approach merely aims to improve browser compatibility and earn extra points
 
 ## II. Environment Preparation
 ### 2.1 Version Baseline (Tested and Functional)
-| 工具 | 版本 |
+| Tools | Version |
 |---|---|
 | Node.js | v24.22.3 |
 | npm | 11.19.1 |
